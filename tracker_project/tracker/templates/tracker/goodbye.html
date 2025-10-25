@@ -1,0 +1,22 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block title %}See You Soon - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/farewell.css' %}">
+
+<div class="container mt-5 text-center farewell-container">
+  <h2 class="mb-4 farewell-title">🌸 See You Soon</h2>
+  <p class="lead farewell-message">Thank you for taking care of yourself today.</p>
+  <p class="farewell-subtext">Your wellness journey is always here when you need it.</p>
+  <p class="farewell-affirmation">{{ farewell_affirmation }}</p>
+
+  <div class="d-flex justify-content-center gap-3 mt-4">
+    <a href="{% url 'home' %}" class="btn btn-home">Return to Home</a>
+    <a href="{% url 'login' %}" class="btn btn-login">Log In Again</a>
+    <a href="{% url 'dashboard' %}" class="btn btn-back">← Back to Dashboard</a>
+
+  </div>
+</div>
+{% endblock %}

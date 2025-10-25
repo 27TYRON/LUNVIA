@@ -1,0 +1,55 @@
+/*  Page Background */
+body {
+  background-color: #342555; /* soft lavender purple */
+  min-height: 100vh;
+  
+}
+
+/*  Profile Summary Card */
+.profile-summary {
+  background-color: #ffe4ec; /* soft pink */
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  color: #4a256d; /* deep purple text for contrast */
+}
+
+/* 🌿 Sidebar Toggle */
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+/* 🍃 Three lines */
+.hamburger-line {
+  width: 22px;
+  height: 2.5px;
+  background-color: #A18BD0;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.sidebar-toggle:hover {
+  background-color: rgba(161, 139, 208, 0.1);
+}
+
+/* Optional: animate into an X when active */
+.sidebar-toggle[aria-expanded="true"] .hamburger-line:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.sidebar-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.sidebar-toggle[aria-expanded="true"] .hamburger-line:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}

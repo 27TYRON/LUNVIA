@@ -1,0 +1,64 @@
+/* wellness_update.css */
+
+body {
+  background-color: #5A189A; /* deep purple */
+  color: #ffffff; /* white text */
+  font-family: 'Poppins', sans-serif;
+}
+
+.wellness-container {
+  background-color: rgba(255, 255, 255, 0.1); /* soft overlay for readability */
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.wellness-heading {
+  color: #FFD6FF; /* soft pinkish white for accent */
+}
+
+.wellness-card {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #ffffff;
+}
+
+.wellness-header-diary,
+.wellness-header-cycle,
+.wellness-header-selfcare {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.wellness-affirmation {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-style: italic;
+  border-radius: 10px;
+}
+
+.wellness-btn,
+.wellness-back-btn {
+  background-color: #9D4EDD; /* lighter purple for contrast */
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  transition: background-color 0.3s ease;
+}
+
+.wellness-btn:hover,
+.wellness-back-btn:hover {
+  background-color: #C77DFF; /* brighter on hover */
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Make links white and underline on hover */
+a {
+  color: #FFD6FF;
+}
+a:hover {
+  color: #fff;
+  text-decoration: underline;
+}

@@ -1,0 +1,52 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+{% block title %}Add Symptom - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/add_symptom.css' %}">
+
+<div class="container symptom-container">
+  <h2 class="page-title">Log a Symptom</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" class="symptom-form">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      {{ form.date.label_tag }} {{ form.date }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.mood.label_tag }} {{ form.mood }}
+      <small class="form-text text-muted">Select a mood or choose "Other"</small>
+    </div>
+
+    <div class="mb-3">
+      {{ form.custom_mood.label_tag }} {{ form.custom_mood }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.cramps.label_tag }} {{ form.cramps }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.flow_intensity.label_tag }} {{ form.flow_intensity }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.notes.label_tag }} {{ form.notes }}
+    </div>
+
+    <div class="button-group">
+      <a href="{% url 'dashboard' %}" class="btn btn-back">← Back</a>
+      <button type="submit" class="btn btn-save">Save</button>
+      <a href="{% url 'dashboard' %}" class="btn btn-back">← Back to Dashboard</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

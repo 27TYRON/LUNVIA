@@ -1,0 +1,121 @@
+/* self_care_history.css */
+
+/* General page style */
+body {
+  background-color: #b57edc; /* Lavender purple */
+  color: white;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+/* Container */
+.selfcare-container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 30px 25px;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Title */
+.selfcare-title {
+  font-weight: 600;
+  color: white;
+  margin-bottom: 30px;
+}
+
+/* Table styling */
+.selfcare-table {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.selfcare-table thead {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.selfcare-table th,
+.selfcare-table td {
+  text-align: center;
+  padding: 12px 10px;
+  vertical-align: middle;
+}
+
+.selfcare-table th {
+  font-weight: 600;
+  color: #fefefe;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.selfcare-table td {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Zebra effect for table rows */
+.selfcare-table tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Hover effect */
+.selfcare-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  transition: all 0.3s ease;
+}
+
+/* Back button */
+.btn-back {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-back:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+  color: #3b0066;
+}
+
+/* Message when no entries */
+.no-entries {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 15px 20px;
+  max-width: 400px;
+  margin: 40px auto 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .selfcare-container {
+    padding: 20px;
+  }
+
+  .selfcare-title {
+    font-size: 1.4rem;
+  }
+
+  .selfcare-table th,
+  .selfcare-table td {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+}

@@ -1,0 +1,37 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us - Luniva{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container contact-container mt-5 text-center">
+  <!-- 🔹 Logo Section -->
+  <img src="{% static 'images/logo.png' %}" alt="Luniva Logo" class="contact-logo mb-3">
+
+  <h2 class="page-title">Contact Us</h2>
+  <p class="page-intro">
+    We’d love to hear from you! Reach out with questions, feedback, or just to say hi.
+  </p>
+
+  <div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+      <ul class="list-group contact-list">
+        <li class="list-group-item">
+          <strong>Email:</strong>
+          <a href="mailto:thelmanyowani@gmail.com">thelmanyowani@gmail.com</a>
+        </li>
+        <li class="list-group-item">
+          <strong>Phone:</strong> +27 62 504 4352
+        </li>
+        <li class="list-group-item">
+          <strong>Address:</strong> 123 Wellness Street, Cape Town, South Africa
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

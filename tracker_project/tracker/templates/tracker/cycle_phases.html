@@ -1,0 +1,35 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+{% block title %}Cycle Phases - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/phases.css' %}">
+
+<div class="container phases-container mt-4">
+  <h2 class="page-title">🌙 Understanding Your Cycle Phases</h2>
+
+  <div class="phase-card">
+    <h4 class="phase-title">Menstrual Phase</h4>
+    <p>This phase begins when your period starts. Hormone levels drop, and the uterine lining sheds. It's a time for rest, reflection, and gentle self-care.</p>
+  </div>
+
+  <div class="phase-card">
+    <h4 class="phase-title">Follicular Phase</h4>
+    <p>After menstruation, estrogen rises and the body prepares to release an egg. Energy increases, making it a great time for creativity, planning, and new beginnings.</p>
+  </div>
+
+  <div class="phase-card">
+    <h4 class="phase-title">Ovulation</h4>
+    <p>Ovulation is the midpoint of your cycle. Fertility peaks, and many experience heightened confidence and sociability. It's a great time for connection and communication.</p>
+  </div>
+
+  <div class="phase-card">
+    <h4 class="phase-title">Luteal Phase</h4>
+    <p>After ovulation, progesterone rises. You may feel more introspective or sensitive. Focus on nourishment, rest, and grounding routines as your body prepares for menstruation again.</p>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="{% url 'dashboard' %}" class="btn btn-back">← Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

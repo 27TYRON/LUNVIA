@@ -1,0 +1,66 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+{% block title %}Wellness Update - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/wellness_update.css' %}">
+
+<div class="container mt-4 wellness-container">
+  <h2 class="text-center wellness-heading">🌿 Your Wellness Update</h2>
+
+  <!-- Daily Affirmation -->
+  <div class="alert text-center wellness-affirmation">
+    🌸 {{ profile.name|default:user.first_name }}, {{ daily_affirmation }}
+  </div>
+
+  <!-- Diary Entry -->
+  {% if latest_diary %}
+  <div class="card mb-4 wellness-card">
+    <div class="card-header wellness-header-diary">
+      <h4>Latest Diary Entry</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Date:</strong> {{ latest_diary.date }}</p>
+      <p><strong>Title:</strong> {{ latest_diary.title }}</p>
+      <p><strong>Content:</strong> {{ latest_diary.content }}</p>
+      <a href="{% url 'diary_history' %}" class="btn btn-sm wellness-btn">View All Entries</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Cycle Insights -->
+  <div class="card mb-4 wellness-card">
+    <div class="card-header wellness-header-cycle">
+      <h4>Cycle Insights</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Average Cycle Length:</strong> {{ avg_cycle_length }} days</p>
+      <p><strong>Most Common Flow Type:</strong> {{ most_common_flow }}</p>
+      <p><strong>Irregular Cycles Logged:</strong> {{ irregular_count }}</p>
+      <p><strong>Cycle Length Trend:</strong> {{ cycle_trend }}</p>
+    </div>
+  </div>
+
+  <!-- Self-Care Summary -->
+  {% if latest_selfcare %}
+  <div class="card mb-4 wellness-card">
+    <div class="card-header wellness-header-selfcare">
+      <h4>Self-Care Summary</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Date:</strong> {{ latest_selfcare.date }}</p>
+      <p><strong>Hours Slept:</strong> {{ latest_selfcare.sleep_hours }} hrs</p>
+      <p><strong>Water Intake:</strong> {{ latest_selfcare.water_litres }} litres</p>
+      <p><strong>Steps Taken:</strong> {{ latest_selfcare.steps }} steps</p>
+      <p><strong>Wellness Notes:</strong> {{ latest_selfcare.notes|default:"No notes added." }}</p>
+      <a href="{% url 'selfcare_tracker' %}" class="btn btn-sm wellness-btn">View Self-Care History</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Back Button -->
+  <div class="text-center mt-3">
+    <a href="{% url 'dashboard' %}" class="btn wellness-back-btn">← Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

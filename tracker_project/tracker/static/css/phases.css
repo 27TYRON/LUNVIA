@@ -1,0 +1,106 @@
+/* phases.css */
+
+/* General page style */
+body {
+  background-color: #b57edc; /* Lavender purple */
+  color: white;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Container for all content */
+.phases-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Title */
+.page-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 40px;
+}
+
+/* Individual phase cards */
+.phase-card {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 25px 20px;
+  margin-bottom: 25px;
+  text-align: left;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  border-left: 6px solid transparent;
+}
+
+/* Hover effect */
+.phase-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Phase title */
+.phase-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Paragraph styling */
+.phase-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* Add unique accent colors for each phase */
+.phase-card:nth-child(2) {
+  border-left-color: #ff9aa2; /* Menstrual - soft pink */
+}
+.phase-card:nth-child(3) {
+  border-left-color: #ffb347; /* Follicular - warm orange */
+}
+.phase-card:nth-child(4) {
+  border-left-color: #6ec1e4; /* Ovulation - blue */
+}
+.phase-card:nth-child(5) {
+  border-left-color: #b19cd9; /* Luteal - lavender */
+}
+
+/* Back button */
+.btn-back {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-back:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+  color: #3b0066;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .phase-card {
+    padding: 20px 15px;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+}

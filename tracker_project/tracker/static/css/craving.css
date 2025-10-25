@@ -1,0 +1,68 @@
+body {
+  background-color: #8a4baf; /* Lavender purple */
+  color: #fff;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.craving-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 40px 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.craving-form label {
+  color: #fff;
+  font-weight: 600;
+}
+
+.craving-form input,
+.craving-form textarea,
+.craving-form select {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid #fff;
+  color: #fff;
+  border-radius: 8px;
+  width: 100%;
+  padding: 8px 12px;
+}
+
+.craving-form input::placeholder,
+.craving-form textarea::placeholder {
+  color: #f1e4f6;
+}
+
+.btn-back {
+  background-color: #e5b3fe;
+  color: #4a0072;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-back:hover {
+  background-color: #d9a1fa;
+}
+
+.btn-save {
+  background-color: #b980f0;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-save:hover {
+  background-color: #a167dc;
+}

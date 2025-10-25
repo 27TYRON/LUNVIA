@@ -1,0 +1,111 @@
+/* diary_entry.css */
+
+/* Overall background and text styling */
+body {
+  background-color: #b57edc; /* Lavender purple */
+  color: white;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* Container to center content */
+.diary-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Card styling */
+.diary-card {
+  background-color: rgba(255, 255, 255, 0.15); /* Soft transparent white overlay */
+  backdrop-filter: blur(6px);
+  border: none;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Card content */
+.diary-card .card-body {
+  color: white;
+}
+
+/* Form buttons */
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.btn {
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+/* Back button */
+.btn-back {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+.btn-back:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+  color: #3b0066;
+}
+
+/* Delete button */
+.btn-delete {
+  background-color: #c0392b;
+  color: white;
+}
+.btn-delete:hover {
+  background-color: #e74c3c;
+}
+
+/* Save button */
+.btn-save {
+  background-color: #8e44ad;
+  color: white;
+}
+.btn-save:hover {
+  background-color: #9b59b6;
+}
+
+/* Headings */
+h4 {
+  color: white;
+  font-weight: 600;
+}
+
+/* Crispy form styling override */
+form label {
+  color: white !important;
+}
+
+form input,
+form textarea,
+form select {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+  color: #f2f2f2;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border-color: white;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+}

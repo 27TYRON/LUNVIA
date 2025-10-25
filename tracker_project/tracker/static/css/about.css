@@ -1,0 +1,64 @@
+/* about.css */
+
+body {
+  background-color: #5A189A; /* deep purple background */
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+/* Container */
+.about-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+}
+
+/* Title */
+.about-title {
+  color: #FFD6FF;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* Paragraphs */
+.about-text {
+  color: #E0AAFF;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* Logo */
+.about-logo {
+  width: 130px;
+  height: auto;
+  margin-top: 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Go Back Button */
+.btn-back {
+  background-color: #C77DFF;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-back:hover {
+  background-color: #9D4EDD;
+  color: #fff;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

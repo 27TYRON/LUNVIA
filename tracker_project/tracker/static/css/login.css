@@ -1,0 +1,83 @@
+/* login.css */
+
+body {
+  background-color: #5A189A; /* deep purple background */
+  color: #ffffff; /* white text */
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+.login-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.login-title {
+  color: #FFD6FF;
+  font-weight: 600;
+}
+
+.login-subtitle {
+  color: #E0AAFF;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.login-form label {
+  color: #fff;
+  font-weight: 500;
+}
+
+.login-form input {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+}
+
+.login-form input:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.login-btn {
+  background-color: #9D4EDD;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: #C77DFF;
+}
+
+.login-text {
+  font-size: 0.9rem;
+  color: #FFD6FF;
+}
+
+.login-link {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}

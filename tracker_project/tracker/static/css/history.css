@@ -1,0 +1,23 @@
+body {
+  background-color: #F5F3FA;
+}
+
+.table {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th {
+  background-color: #EDE6FA;
+  color: #6B5A9A;
+}
+
+.btn-secondary {
+  background-color: #A18BD0;
+  border: none;
+}
+
+.btn-secondary:hover {
+  background-color: #8E77C2;
+}

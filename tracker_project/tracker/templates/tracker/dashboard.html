@@ -1,0 +1,77 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+{% load tz %}
+
+{% block title %}Dashboard - Luniva{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+
+  <!-- 🌸 Welcome Section -->
+  <div class="text-center mb-4">
+    <img src="{% static 'images/logo.png' %}" alt="Luniva Logo" class="welcome-logo" style="max-height: 100px;">
+    <h5 class="mt-2">Welcome, {{ user.username }} 👋</h5>
+    <p class="text-muted">Track your wellness, monitor your cycle, and stay balanced.</p>
+  </div>
+
+  <div class="row justify-content-center">
+    <!-- 🌿 Sidebar -->
+    <div class="col-lg-4 col-md-5 mb-4">
+      <div class="card shadow-sm p-3 h-100 text-center">
+        <div class="d-flex align-items-center justify-content-center mb-3">
+          <img src="{% static 'images/logo.png' %}" alt="Luniva Logo" style="height:40px;" class="me-2">
+          <span class="fw-semibold" style="color:#A18BD0;">Luniva</span>
+        </div>
+
+        <div class="list-group mb-3 text-start">
+          <a href="{% url 'profile' %}" class="list-group-item list-group-item-action">Profile</a>
+          <a href="{% url 'add_cycle' %}" class="list-group-item list-group-item-action">Add Cycle</a>
+          <a href="{% url 'add_flow_day' %}" class="list-group-item list-group-item-action">Log Flow Intensity</a>
+          <a href="{% url 'add_symptom' %}" class="list-group-item list-group-item-action">Add Symptom</a>
+          <a href="{% url 'add_craving' %}" class="list-group-item list-group-item-action">Cravings</a>
+          <a href="{% url 'add_diary' %}" class="list-group-item list-group-item-action">Diary</a>
+          <a href="{% url 'selfcare' %}" class="list-group-item list-group-item-action">Self-Care Tracker</a>
+        </div>
+
+        <div class="d-grid gap-2">
+          <a href="{% url 'add_cycle' %}" class="btn btn-outline-primary">Add Cycle</a>
+          <a href="{% url 'add_symptom' %}" class="btn btn-outline-secondary">Log Symptom</a>
+          <a href="{% url 'add_diary' %}" class="btn btn-outline-success">Write Diary</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 💖 Profile Summary -->
+    <div class="col-lg-6 col-md-7 mb-4">
+      <div class="card shadow-sm p-4 h-100">
+        <h6 class="card-title text-center mb-3">👤 Profile Summary</h6>
+
+        <p><strong>Name:</strong> {{ profile.name|default:"Set your name" }}</p>
+        <p><strong>Age:</strong> {{ profile.age|default_if_none:"—" }}</p>
+        <p><strong>Cycle Length:</strong> {{ profile.cycle_length|default_if_none:"Unknown" }} days</p>
+        <p><strong>Last Period:</strong>
+          {% if profile.last_period_start %}
+            {{ profile.last_period_start|date:"M d, Y" }}
+          {% else %}
+            Not set
+          {% endif %}
+        </p>
+        <p><strong>Regularity:</strong> {{ profile.regularity|default:"—" }}</p>
+        <p><strong>Flow:</strong> {{ profile.average_flow|default:"—" }}</p>
+        <p><strong>Birth Control:</strong> {{ profile.birth_control|default:"—" }}</p>
+        <p><strong>Goals:</strong> {{ profile.goals|default:"—" }}</p>
+        <p><strong>Notes:</strong> {{ profile.notes|default:"—" }}</p>
+
+        {% if daily_affirmation %}
+          <hr>
+          <p class="text-center fst-italic">💌 "{{ daily_affirmation }}"</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

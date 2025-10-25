@@ -1,0 +1,128 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block title %}Add Cycle - Luniva{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" href="{% static 'css/add_cycle.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="cycle-page">
+  <div class="container cycle-container">
+    <div class="card cycle-card text-dark shadow-lg p-4 rounded-4">
+      <div class="text-center mb-3">
+        <img src="{% static 'images/logo_small.png' %}" alt="Cycle Illustration" class="cycle-img" style="max-width:150px;">
+      </div>
+
+      <h3 class="text-center mb-4" style="color:#A18BD0;">🩸 Log a Cycle</h3>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" id="cycle-form">
+        {% csrf_token %}
+
+        <!-- Cycle Type -->
+        <div class="form-check form-switch mb-4">
+          {{ form.is_irregular }}
+          <label class="form-check-label" for="{{ form.is_irregular.id_for_label }}">
+            Irregular Cycle
+          </label>
+        </div>
+
+        <!-- Regular Fields -->
+        <div id="regular-fields">
+          <label class="form-label">Start Date</label>
+          {{ form.start_date }}
+          <label class="form-label mt-3">End Date</label>
+          {{ form.end_date }}
+        </div>
+
+        <!-- Irregular Fields -->
+        <div id="irregular-fields" style="display:none;">
+          <label class="form-label">Select Flow Days (click multiple days)</label>
+          <input id="irregular-calendar" class="form-control mb-2" placeholder="Select multiple dates">
+          {{ form.irregular_days }}
+          <small class="form-text text-light">These selected days will be saved as an irregular cycle.</small>
+        </div>
+
+        <!-- Flow Intensity -->
+        <div class="mt-4 mb-3">
+          <label class="form-label">Flow Intensity</label>
+          {% if form.flow_type.field.choices %}
+            <select name="{{ form.flow_type.name }}" class="form-select">
+              {% for value, label in form.flow_type.field.choices %}
+                <option value="{{ value }}" {% if form.flow_type.value == value %}selected{% endif %}>
+                  {{ label }}
+                </option>
+              {% endfor %}
+            </select>
+          {% else %}
+            {{ form.flow_type }}
+          {% endif %}
+        </div>
+
+        <!-- Notes -->
+        <div class="mb-4">
+          <label class="form-label">Notes</label>
+          {% if form.notes.field.widget.input_type == "textarea" %}
+            {{ form.notes }}
+          {% else %}
+            <textarea name="{{ form.notes.name }}" class="form-control" rows="4" placeholder="Add any notes about your cycle...">{{ form.notes.value }}</textarea>
+          {% endif %}
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-between">
+          <a href="{% url 'dashboard' %}" class="btn btn-back">← Back</a>
+          <button type="submit" class="btn btn-save px-4">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const isIrregularCheckbox = document.querySelector('input[name="is_irregular"]');
+  const irregularFields = document.getElementById('irregular-fields');
+  const regularFields = document.getElementById('regular-fields');
+  const irregularHidden = document.querySelector('input[name="irregular_days"]');
+
+  const fp = flatpickr("#irregular-calendar", {
+    mode: "multiple",
+    dateFormat: "Y-m-d",
+    onChange: function(selectedDates, dateStr) {
+      irregularHidden.value = dateStr;
+    }
+  });
+
+  function toggleMode() {
+    if (isIrregularCheckbox && isIrregularCheckbox.checked) {
+      irregularFields.style.display = 'block';
+      regularFields.style.display = 'none';
+    } else {
+      irregularFields.style.display = 'none';
+      regularFields.style.display = 'block';
+      if (irregularHidden) {
+        irregularHidden.value = '';
+        fp.clear();
+      }
+    }
+  }
+
+  if (isIrregularCheckbox) {
+    isIrregularCheckbox.addEventListener('change', toggleMode);
+    toggleMode();
+  }
+});
+</script>
+{% endblock %}

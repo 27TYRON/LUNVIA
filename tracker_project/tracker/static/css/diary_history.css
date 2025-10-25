@@ -1,0 +1,32 @@
+body {
+  background: linear-gradient(135deg, #b57edc, #d8b7ff);
+  color: white;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.phase-card {
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-back {
+  margin-top: 20px;
+}
+
+.phase-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}

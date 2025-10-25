@@ -1,0 +1,53 @@
+/* logout.css */
+
+body {
+  background-color: #5A189A; /* deep purple */
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.logout-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.logout-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 40px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.logout-title {
+  color: #FFD6FF;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.logout-text {
+  color: #E0AAFF;
+  margin-bottom: 25px;
+}
+
+.logout-btn {
+  background-color: #9D4EDD;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+}
+
+.logout-btn:hover {
+  background-color: #C77DFF;
+  color: #fff;
+}

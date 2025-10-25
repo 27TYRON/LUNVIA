@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Logged Out - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/logout.css' %}">
+
+<div class="logout-container">
+  <div class="logout-card">
+    <h3 class="logout-title">You have been logged out.</h3>
+    <p class="logout-text">Thank you for visiting <strong>Luniva Wellness Tracker</strong>.</p>
+    <a href="{% url 'login' %}" class="btn logout-btn">Login Again</a>
+  </div>
+</div>
+{% endblock %}

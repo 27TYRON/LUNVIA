@@ -1,0 +1,25 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Sign Up - Luniva{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="signup-page d-flex justify-content-center align-items-center">
+  <div class="signup-card shadow-sm p-4">
+    <h3 class="text-center mb-4">Create an Account</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form|crispy }}
+      <button type="submit" class="btn btn-signup w-100 mt-3">Register</button>
+    </form>
+    <p class="text-center mt-3">
+      Already have an account? <a href="{% url 'login' %}">Login here</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+/* 🌙 Full-page purple background */
+.signup-page {
+  background-color: #a18bd0; /* soft lavender purple */
+  min-height: 100vh; /* full viewport height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* 🌸 Pink form box */
+.signup-card {
+  background-color: #ffe4ec; /* gentle pastel pink */
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* 🌷 Button styling */
+.btn-signup {
+  background-color: #d36bae; /* warm rose pink */
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: 30px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-signup:hover {
+  background-color: #e17fc0; /* lighter pink hover */
+  transform: translateY(-2px);
+}
+
+/* Optional: Adjust text color for good contrast */
+.signup-card h3,
+.signup-card p,
+.signup-card label {
+  color: #4a256d;
+}

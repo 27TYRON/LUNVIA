@@ -1,0 +1,31 @@
+{% extends "tracker/base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block title %}Diary Entry - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/diary_entry.css' %}">
+
+<div class="container diary-container">
+  <div class="card diary-card shadow-sm">
+    <div class="card-body">
+      <h4 class="text-center mb-4">Diary Entry</h4>
+
+      <form method="POST">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <div class="btn-group">
+          <a href="{% url 'dashboard' %}" class="btn btn-back">← Back</a>
+          {% if entry %}
+            <a href="{% url 'delete_diary' entry.id %}" class="btn btn-delete">Delete</a>
+          {% endif %}
+          <button type="submit" class="btn btn-save">Save</button>
+          <a href="{% url 'dashboard' %}" class="btn btn-back">← Back to Dashboard</a>
+
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

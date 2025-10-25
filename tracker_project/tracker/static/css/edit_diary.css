@@ -1,0 +1,129 @@
+/* edit_diary.css */
+
+/* Global page styling */
+body {
+  background-color: #b57edc; /* Lavender purple */
+  color: white;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container for the diary edit form */
+.diary-edit-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 40px 20px;
+}
+
+/* Card styling */
+.diary-edit-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  border: none;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  color: white;
+}
+
+/* Card content */
+.diary-edit-card .card-body {
+  padding: 30px 25px;
+}
+
+/* Title */
+.diary-edit-title {
+  font-weight: 600;
+  color: white;
+}
+
+/* Form inputs */
+form label {
+  color: white !important;
+  font-weight: 500;
+}
+
+form input,
+form textarea,
+form select {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border-color: white;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  outline: none;
+}
+
+/* Placeholder color */
+form input::placeholder,
+form textarea::placeholder {
+  color: #f3f3f3;
+}
+
+/* Button styles */
+.btn {
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Back button */
+.btn-back {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+  text-decoration: none;
+}
+.btn-back:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+  color: #3b0066;
+}
+
+/* Save button */
+.btn-save {
+  background-color: #8e44ad;
+  color: white;
+  border: none;
+}
+.btn-save:hover {
+  background-color: #9b59b6;
+}
+
+/* Delete button */
+.btn-outline-danger {
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+}
+.btn-outline-danger:hover {
+  background-color: #e74c3c;
+  color: white;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .diary-edit-card {
+    padding: 20px;
+  }
+  .diary-edit-title {
+    font-size: 1.3rem;
+  }
+  .btn {
+    padding: 6px 14px;
+  }
+}

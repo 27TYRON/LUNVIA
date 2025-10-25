@@ -1,0 +1,24 @@
+{% extends 'tracker/base.html' %}
+{% load static %}
+{% block title %}About Luniva - Menstrual Health Tracker{% endblock %}
+
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+<div class="container mt-5 about-container">
+  <div class="text-center">
+    <h2>About Luniva</h2>
+    <p class="lead mt-3">
+      Luniva is a menstrual health and wellness tracker designed for women to understand their bodies better.
+      Track your cycle, moods, cravings, and overall wellbeing with ease and privacy.
+    </p>
+    <p>Our mission is to empower women with awareness and self-care through technology.</p>
+    <img src="{% static 'images/logo.png' %}" alt="Luniva Logo" class="about-logo">
+  </div>
+
+  <div class="d-flex justify-content-between mt-3">
+    <a href="{% url 'home' %}" class="btn btn-back">GO back Home</a>
+  </div>
+</div>
+{% endblock %}

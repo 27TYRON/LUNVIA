@@ -1,0 +1,31 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block title %}Add Flow Day - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/add_flow_day.css' %}">
+
+<div class="container flowday-container">
+  <h2 class="page-title">Log a Flow Day</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" class="flowday-form">
+    {% csrf_token %}
+    <div class="mb-3">{{ form.date.label_tag }} {{ form.date }}</div>
+    <div class="mb-3">{{ form.intensity.label_tag }} {{ form.intensity }}</div>
+
+    <div class="button-group">
+      <a href="{% url 'dashboard' %}" class="btn btn-back">← Back</a>
+      <button type="submit" class="btn btn-submit">Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

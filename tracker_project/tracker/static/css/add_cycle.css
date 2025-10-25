@@ -1,0 +1,107 @@
+/* === PAGE BACKGROUND === */
+.cycle-page {
+  background: linear-gradient(135deg, #a18bd0, #d4b0ff);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+/* === CARD DESIGN === */
+.cycle-card {
+  background-color: #ffe3ec; /* soft pink */
+  border: none;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cycle-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* === FORM ELEMENTS === */
+label.form-label {
+  color: #4b3c72;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid #c2a6e5;
+  border-radius: 10px;
+  padding: 10px;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #a18bd0;
+  box-shadow: 0 0 4px rgba(161, 139, 208, 0.5);
+}
+
+/* === BUTTONS === */
+.btn-save {
+  background-color: #a18bd0;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 25px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-save:hover {
+  background-color: #8f77c7;
+}
+
+.btn-back {
+  background-color: #fff;
+  border: 2px solid #a18bd0;
+  color: #a18bd0;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+  background-color: #a18bd0;
+  color: white;
+}
+
+/* === IMAGE === */
+.cycle-img {
+  width: 120px;
+  height: auto;
+  border-radius: 50%;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* === TEXT === */
+h3 {
+  font-weight: 700;
+  color: #a18bd0;
+}
+
+.alert {
+  border-radius: 10px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 576px) {
+  .cycle-card {
+    padding: 20px;
+  }
+
+  .btn-save,
+  .btn-back {
+    width: 48%;
+  }
+}

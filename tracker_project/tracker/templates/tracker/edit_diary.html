@@ -1,0 +1,30 @@
+{% extends "tracker/base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block title %}Edit Diary - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/edit_diary.css' %}">
+
+<div class="container mt-4 diary-edit-container">
+  <div class="card shadow-sm diary-edit-card">
+    <div class="card-body">
+      <h4 class="text-center mb-4 diary-edit-title">Edit Diary</h4>
+
+      <form method="POST">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <div class="d-flex justify-content-between mt-4">
+          <a href="{% url 'dashboard' %}" class="btn btn-back">← Back</a>
+          {% if entry %}
+            <a href="{% url 'delete_diary' entry.id %}" class="btn btn-outline-danger">Delete</a>
+          {% endif %}
+          <button type="submit" class="btn btn-save">Save</button>
+          <a href="{% url 'dashboard' %}" class="btn btn-back">← Back to Dashboard</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

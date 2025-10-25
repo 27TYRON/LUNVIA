@@ -1,0 +1,175 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block title %}Your Full History - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/history.css' %}">
+
+<div class="container my-5">
+
+  <!-- Logo -->
+  <div class="text-center mb-4">
+    <img src="{% static 'images/logo.png' %}" alt="Luniva Logo" class="img-fluid" style="height: 100px;">
+  </div>
+
+  <h2 class="text-center mb-5" style="color:#A18BD0;">Your Complete Wellness History</h2>
+
+  {% comment %} Profile Section {% endcomment %}
+  {% if profiles %}
+    <h4 class="section-title">Profile Information</h4>
+    <div class="table-responsive mb-5">
+      <table class="table table-bordered table-striped text-center">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th><th>Age</th><th>Cycle Length</th><th>Goals</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in profiles %}
+            <tr>
+              <td>{{ p.name|default:"-" }}</td>
+              <td>{{ p.age|default:"-" }}</td>
+              <td>{{ p.cycle_length|default:"-" }}</td>
+              <td>{{ p.goals|default:"-" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  {% comment %} Self-Care {% endcomment %}
+  {% if selfcare %}
+    <h4 class="section-title">Self-Care Entries</h4>
+    <div class="table-responsive mb-5">
+      <table class="table table-bordered table-striped text-center">
+        <thead>
+          <tr><th>Date</th><th>Sleep (hrs)</th><th>Water (L)</th><th>Steps</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          {% for s in selfcare %}
+            <tr>
+              <td>{{ s.date }}</td>
+              <td>{{ s.sleep_hours|default:"-" }}</td>
+              <td>{{ s.water_litres|default:"-" }}</td>
+              <td>{{ s.steps|default:"-" }}</td>
+              <td>{{ s.notes|default:"-" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  {% comment %} Cravings {% endcomment %}
+  {% if cravings %}
+    <h4 class="section-title">Cravings</h4>
+    <div class="table-responsive mb-5">
+      <table class="table table-bordered table-striped text-center">
+        <thead><tr><th>Craving</th><th>Notes</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for c in cravings %}
+            <tr>
+              <td>{{ c.craving_type|default:"-" }}</td>
+              <td>{{ c.notes|default:"-" }}</td>
+              <td>{{ c.date }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  {% comment %} Cycles {% endcomment %}
+  {% if cycles %}
+    <h4 class="section-title">Cycle History</h4>
+    <div class="table-responsive mb-5">
+      <table class="table table-bordered table-striped text-center">
+        <thead><tr><th>Start</th><th>End</th><th>Length (days)</th></tr></thead>
+        <tbody>
+          {% for c in cycles %}
+            <tr>
+              <td>{{ c.start_date }}</td>
+              <td>{{ c.end_date }}</td>
+              <td>{{ c.length }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  {% comment %} Symptoms {% endcomment %}
+  <h3>Symptoms History</h3>
+{% if symptoms %}
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Mood</th>
+        <th>Cramps</th>
+        <th>Flow Intensity</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in symptoms %}
+        <tr>
+          <td>{{ s.date|date:"M d, Y" }}</td>
+          <td>{{ s.mood|default:s.custom_mood }}</td>
+          <td>{{ s.cramps|yesno:"Yes,No" }}</td>
+          <td>{{ s.flow_intensity|default:"—" }}</td>
+          <td>{{ s.notes|default:"—" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No symptoms logged yet.</p>
+{% endif %}
+
+
+  {% comment %} Diary Entries {% endcomment %}
+  {% if diaries %}
+    <h4 class="section-title">Diary Entries</h4>
+    <div class="table-responsive mb-5">
+      <table class="table table-bordered table-striped text-center">
+        <thead><tr><th>Title</th><th>Mood</th><th>Content</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for d in diaries %}
+            <tr>
+              <td>{{ d.title|default:"-" }}</td>
+              <td>{{ d.mood|default:"-" }}</td>
+              <td>{{ d.content|truncatewords:20|default:"-" }}</td>
+              <td>{{ d.date }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  {% comment %} Goodbye Notes {% endcomment %}
+  {% if goodbyes %}
+    <h4 class="section-title">Goodbye Notes</h4>
+    <div class="table-responsive mb-5">
+      <table class="table table-bordered table-striped text-center">
+        <thead><tr><th>Message</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for g in goodbyes %}
+            <tr>
+              <td>{{ g.message|default:"-" }}</td>
+              <td>—</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  <div class="text-center mt-5">
+    <a href="{% url 'dashboard' %}" class="btn btn-back">← Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

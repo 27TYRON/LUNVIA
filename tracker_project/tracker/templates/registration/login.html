@@ -1,0 +1,30 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<div class="login-container">
+  <div class="login-card">
+    <h2 class="text-center login-title">Welcome Back 💜</h2>
+    <p class="text-center login-subtitle">Log in to continue your wellness journey</p>
+
+    <form method="post" action="{% url 'login' %}" class="login-form">
+      {% csrf_token %}
+      {{ form|crispy }}
+
+      <div class="text-center mt-3">
+        <button type="submit" class="btn login-btn">Login</button>
+      </div>
+    </form>
+
+    <p class="text-center mt-4 login-text">
+      Don’t have an account?
+      <a href="{% url 'signup' %}" class="login-link">Register here</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

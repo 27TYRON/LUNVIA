@@ -1,0 +1,67 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block title %}Your Profile - Luniva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<div class="profile-page">
+  <div class="container profile-container py-5">
+    <div class="card profile-card shadow-lg border-0 rounded-4">
+      <div class="card-body px-5 py-5">
+
+        <!-- 🌸 Header -->
+        <div class="text-center mb-5">
+          <img src="{% static 'images/logo_small.png' %}" alt="Profile Icon" class="profile-icon mb-3">
+          <h2 class="profile-title mb-2">🌿 Your Profile</h2>
+          <p class="text-muted small">Keep your health details updated for more accurate cycle tracking.</p>
+        </div>
+
+        <!-- 💬 Success Messages -->
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-success text-center rounded-3">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <!-- 🩷 Profile Form -->
+        <form method="post" class="profile-form mt-4">
+          {% csrf_token %}
+          <div class="row g-4">
+            <div class="col-md-6">{{ form.name.label_tag }} {{ form.name }}</div>
+            <div class="col-md-6">{{ form.age.label_tag }} {{ form.age }}</div>
+            <div class="col-md-6">{{ form.cycle_length.label_tag }} {{ form.cycle_length }}</div>
+            <div class="col-md-6">{{ form.last_period_start.label_tag }} {{ form.last_period_start }}</div>
+            <div class="col-md-6">{{ form.regularity.label_tag }} {{ form.regularity }}</div>
+            <div class="col-md-6">{{ form.average_flow.label_tag }} {{ form.average_flow }}</div>
+            <div class="col-md-6">{{ form.birth_control.label_tag }} {{ form.birth_control }}</div>
+            <div class="col-md-6">{{ form.goals.label_tag }} {{ form.goals }}</div>
+            <div class="col-12">{{ form.notes.label_tag }} {{ form.notes }}</div>
+            <div class="col-md-6">{{ form.pill_reminder_time.label_tag }} {{ form.pill_reminder_time }}</div>
+            <div class="col-md-6">{{ form.period_reminder_days_before.label_tag }} {{ form.period_reminder_days_before }}</div>
+          </div>
+
+          <div class="d-flex justify-content-center gap-4 mt-5">
+            <button type="submit" class="btn btn-save px-4 py-2">💾 Save</button>
+            <button type="submit" class="btn btn-update px-4 py-2">✨ Update</button>
+          </div>
+        </form>
+
+        <!-- 📜 History Section -->
+        <div class="history-section text-center mt-5">
+          <h4 class="mb-2">Your History</h4>
+          <p class="text-muted mb-3">Review past cycles and health records anytime.</p>
+          <a href="{% url 'history' %}" class="btn btn-history">View History</a>
+        </div>
+
+        <!-- ⬅️ Back Button -->
+        <div class="text-center mt-4">
+          <a href="{% url 'dashboard' %}" class="btn btn-back">← Back to Dashboard</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
